@@ -1,0 +1,59 @@
+name: Metrics
+
+# Generates the profile stats from public AND private repositories
+# (Foodpilot, abecms, …) with a personal token, then commits the SVGs.
+# Only totals and language names are published: no private repo name or code.
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: metrics
+  cancel-in-progress: false
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Stats (commits, PRs, stars, contributions)
+        uses: lowlighter/metrics@latest
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: gregorybesson
+          filename: metrics.svg
+          template: classic
+          config_timezone: Europe/Paris
+          base: header, activity, community, repositories
+          base_indepth: yes
+          repositories: 1000
+          repositories_affiliations: owner, collaborator, organization_member
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
+          plugin_achievements: yes
+          plugin_achievements_display: compact
+          plugin_achievements_threshold: B
+
+      - name: Languages measured in the code I wrote
+        uses: lowlighter/metrics@latest
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: gregorybesson
+          filename: metrics.languages.svg
+          template: classic
+          config_timezone: Europe/Paris
+          base: ""
+          repositories: 1000
+          repositories_affiliations: owner, collaborator, organization_member
+          plugin_languages: yes
+          plugin_languages_indepth: yes
+          plugin_languages_analysis_timeout: 60
+          plugin_languages_sections: most-used, recently-used
+          plugin_languages_details: percentage
+          plugin_languages_limit: 10
+          plugin_languages_threshold: 1%
