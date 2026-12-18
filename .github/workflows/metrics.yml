@@ -29,15 +29,16 @@ jobs:
           filename: metrics.svg
           template: classic
           config_timezone: Europe/Paris
-          base: header, activity, community, repositories
+          # Commits and contributions come from the contribution calendar,
+          # private repositories included. The "repositories" section is left
+          # out: as an org member the token sees tens of thousands of
+          # unrelated repositories (EpicGames…), which made its totals absurd.
+          base: header, activity, community
           base_indepth: yes
-          repositories: 1000
-          repositories_affiliations: owner, collaborator, organization_member
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
-          plugin_achievements: yes
-          plugin_achievements_display: compact
-          plugin_achievements_threshold: B
+          plugin_repositories: yes
+          plugin_repositories_featured: abecms/abecms, abecms/shopify-app-starter, gregorybesson/blow, gregorybesson/pedometer-cordova
 
       - name: Languages measured in the code I wrote
         uses: lowlighter/metrics@latest
@@ -50,10 +51,17 @@ jobs:
           base: ""
           repositories: 1000
           repositories_affiliations: owner, collaborator, organization_member
+          # Organizations I belong to but do not code in.
+          repositories_skipped: |
+            @use.patterns
+            EpicGames/*
+            dwyl/*
+            percolatestudio/*
+            diez/*
           plugin_languages: yes
           plugin_languages_indepth: yes
           plugin_languages_analysis_timeout: 60
-          plugin_languages_sections: most-used, recently-used
+          plugin_languages_sections: most-used
           plugin_languages_details: percentage
           plugin_languages_limit: 10
           plugin_languages_threshold: 1%
