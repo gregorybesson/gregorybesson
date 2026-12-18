@@ -51,6 +51,8 @@ jobs:
           base: ""
           repositories: 1000
           repositories_affiliations: owner, collaborator, organization_member
+          # Names my commits are signed with (git user.name).
+          commits_authoring: gregorybesson, greg, Greg Besson
           # Organizations I belong to but do not code in.
           repositories_skipped: |
             @use.patterns
