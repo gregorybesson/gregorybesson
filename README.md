@@ -11,6 +11,10 @@
 ## My GitHub Stats
 
 <p align="center">
+  <img src="./stats-card.svg" alt="GitHub stats card with grade, private contributions included" />
+</p>
+
+<p align="center">
   <img src="./metrics.svg" alt="GitHub stats, public and private repositories" />
 </p>
 
