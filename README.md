@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/hero.svg" width="100%" alt="Greg Besson, CTO. I build platforms where AI agents ship real work." />
+  <img src="./assets/hero.svg?v=inu" width="100%" alt="Greg Besson, CTO. I build platforms where AI agents ship real work." />
 </p>
 
 <p align="center">
