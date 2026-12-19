@@ -310,6 +310,37 @@ async function now({ abecmsStars, abecmsForks, foodpilotCommits }) {
   await svg("now.svg", W, y - 36, body, "Building now: INU, FoodPilot, VisualQ. Built before: AbeCMS, Playground");
 }
 
+async function expertise({ abecmsStars, repos }) {
+  const tiles = [
+    { tag: "AI AGENTS", techs: ["Claude Code", "Cursor", "MCP", "LLM orchestration"], proof: "Built INU and the VisualQ MCP server: agents that ship real tickets." },
+    { tag: "E-COMMERCE", techs: ["Shopify", "Magento 2", "Liquid"], proof: "15+ Shopify apps, sales channels and themes since 2017." },
+    { tag: "CMS", techs: ["Drupal", "AbeCMS", "headless"], proof: `Creator of AbeCMS (★ ${abecmsStars}). Drupal builds and modules since 2019.` },
+    { tag: "BACKEND & APIS", techs: ["Symfony", "API Platform", "Node.js", "FastAPI"], proof: "PHP since 2013, Python and TypeScript in production today." },
+    { tag: "WEB, MOBILE, DESKTOP", techs: ["React", "Next.js", "Vue", "React Native", "Electron"], proof: "iOS and Android apps in React Native, a desktop app in Electron." },
+    { tag: "SEARCH & CLOUD", techs: ["Elasticsearch", "Algolia", "AWS"], proof: "Search engines and AWS infrastructure, from prototype to production." },
+  ];
+  const cols = 3, gap = 12, cw = (W - (cols - 1) * gap) / cols, th = 186;
+  const body = `<text x="0" y="24" font-family="${HEAD}" font-weight="700" font-size="22" fill="${C.text}">What teams hire me for</text>
+<text x="${W}" y="24" text-anchor="end" font-family="${MONO}" font-size="12" fill="${C.mute}">14 years · ${repos} repositories</text>
+` + tiles.map((t, i) => {
+    const x = (i % cols) * (cw + gap), y = 44 + Math.floor(i / cols) * (th + gap);
+    const proof = wrap(t.proof, 38);
+    let px = x + 22, py = y + 52;
+    const pills = t.techs.map((name) => {
+      const w = Math.round(name.length * 7 + 22);
+      if (px + w > x + cw - 18) { px = x + 22; py += 34; }
+      const out = `<rect x="${px}" y="${py}" width="${w}" height="26" rx="13" fill="${C.bg}" stroke="${C.line}"/><text x="${px + w / 2}" y="${py + 17.5}" text-anchor="middle" font-family="${BODY}" font-weight="600" font-size="13" fill="${C.text}">${esc(name)}</text>`;
+      px += w + 8;
+      return out;
+    }).join("");
+    return `<rect x="${x + 0.5}" y="${y + 0.5}" width="${cw - 1}" height="${th}" rx="12" fill="${C.panel}" stroke="${C.line}"/>
+<text x="${x + 22}" y="${y + 34}" font-family="${MONO}" font-weight="500" font-size="12" fill="${C.accent}">${esc(t.tag)}</text>
+${pills}
+<text font-family="${BODY}" font-size="13" fill="${C.mute}">${proof.map((l, j) => `<tspan x="${x + 22}" y="${y + th - 40 + j * 19}">${esc(l)}</tspan>`).join("")}</text>`;
+  }).join("\n");
+  await svg("expertise.svg", W, 44 + 2 * th + gap, body, "Expertise: AI agents, Shopify, Magento, Drupal, Symfony, Node.js, FastAPI, React, Next.js, React Native, Electron, Elasticsearch, Algolia, AWS");
+}
+
 async function stack(langs, scope) {
   const top = langs.filter((l) => l.pct >= 1).slice(0, 7);
   const rest = 100 - top.reduce((a, b) => a + b.pct, 0);
@@ -378,7 +409,7 @@ await mkdir(OUT, { recursive: true });
 const { counts, total } = await commitsByRepo();
 const prs = (await search(`/search/issues?q=type:pr+author:${USER}&per_page=1`)).total_count;
 const fp = (await search(`/search/commits?q=author:${USER}+org:Foodpilot&per_page=1`)).total_count;
-const [cal, abecms, rank] = await Promise.all([calendar(), gh("/repos/abecms/abecms"), grade()]);
+const [cal, abecms, rank, me] = await Promise.all([calendar(), gh("/repos/abecms/abecms"), grade(), gh("/user")]);
 const year12 = await yearByRepo();
 const langs = await languages(year12.complete ? year12.counts : counts);
 const langScope = year12.complete ? "measured on my commits of the last 12 months, public and private" : "measured on my commits, public and private";
@@ -388,6 +419,7 @@ console.log("languages", langs.slice(0, 8).map((l) => `${l.name} ${l.pct.toFixed
 await hero();
 await numbers({ rank, total, contributions: cal.total, prs });
 await now({ abecmsStars: abecms.stargazers_count, abecmsForks: abecms.forks_count, foodpilotCommits: fp });
+await expertise({ abecmsStars: abecms.stargazers_count, repos: me.public_repos + (me.total_private_repos || 0) });
 await stack(langs, langScope);
 await year(cal);
 await buttons();

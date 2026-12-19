@@ -11,6 +11,10 @@
 </p>
 
 <p align="center">
+  <img src="./assets/expertise.svg" width="100%" alt="Expertise: AI agents, Shopify, Magento, Drupal, Symfony, Node.js, FastAPI, React, Next.js, React Native, Electron, Elasticsearch, Algolia, AWS" />
+</p>
+
+<p align="center">
   <img src="./assets/stack.svg" width="100%" alt="Languages measured in my commits, public and private" />
 </p>
 
