@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/now.svg" width="100%" alt="Building now: INU, FoodPilot, AbeCMS" />
+  <img src="./assets/now.svg?v=2" width="100%" alt="Building now: INU, FoodPilot, VisualQ. Built before: AbeCMS, Playground" />
 </p>
 
 <p align="center">

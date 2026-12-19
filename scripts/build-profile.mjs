@@ -246,7 +246,7 @@ async function hero() {
   <tspan x="48" y="222">CTO. I build platforms where</tspan>
   <tspan x="48" y="258"><tspan fill="${C.accent}">AI agents ship real work.</tspan></tspan>
 </text>
-${chips([["Paris", 48], ["14 years on GitHub", 0], ["INU · FoodPilot · AbeCMS", 0]], 300)}
+${chips([["Paris", 48], ["14 years on GitHub", 0], ["FoodPilot · INU · VisualQ", 0]], 300)}
 ${inus(await inuImages(), { glow: "#e2f27a", bubble: "#f4f8e4", bubbleText: "#111", font: BODY })}`;
   await svg("hero.svg", W, 360, body, "Greg Besson, CTO. I build platforms where AI agents ship real work.",
     `.caret{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
@@ -281,23 +281,33 @@ async function numbers({ rank, total, contributions, prs }) {
 }
 
 async function now({ abecmsStars, abecmsForks, foodpilotCommits }) {
-  const cards = [
-    { tag: "FOUNDER · CTO", title: "INU", hot: true, text: "Orchestrates coding agents (Claude Code, Cursor, opencode) on an agency's Jira tickets, from diagnosis to delivery.", foot: "Electron · TypeScript · askinu.com" },
-    { tag: "PLATFORM", title: "FoodPilot", text: `${fmt(foodpilotCommits)} commits to Positive Solutions' private repositories.`, foot: "Private · Python · TypeScript" },
-    { tag: "CREATOR · OPEN SOURCE", title: "AbeCMS", text: "The lightning fast CMS. Open source, written in JavaScript for Node.js.", foot: `★ ${abecmsStars} · ${abecmsForks} forks · MIT` },
+  const rows = [
+    { title: "Building now", h: 235, wrapAt: 34, cards: [
+      { tag: "CO-FOUNDER", title: "INU", hot: true, text: "Orchestrates coding agents (Claude Code, Cursor, opencode) on an agency's Jira tickets, from diagnosis to delivery.", foot: "Electron · TypeScript · askinu.com" },
+      { tag: "CTO", title: "FoodPilot", hot: true, text: `${fmt(foodpilotCommits)} commits to Positive Solutions' private repositories.`, foot: "Private · Python · TypeScript" },
+      { tag: "CREATOR", title: "VisualQ", hot: true, text: "Quality gates for the web in CI: visual regression, performance, SEO, accessibility, security.", foot: "visualq.ai · GitHub Action · MCP" },
+    ] },
+    { title: "Built before", h: 175, wrapAt: 58, cards: [
+      { tag: "CREATOR · OPEN SOURCE", title: "AbeCMS", text: "The lightning fast CMS. Open source, written in JavaScript for Node.js.", foot: `★ ${abecmsStars} · ${abecmsForks} forks · MIT` },
+      { tag: "CREATOR · OPEN SOURCE", title: "Playground", text: "A game platform for brand campaigns: contests, missions, rewards and wallets, in 20+ PHP modules.", foot: "PHP · Zend Framework · 2013–2023" },
+    ] },
   ];
-  const cw = (W - 2 * 12) / 3;
-  const body = `<text x="0" y="24" font-family="${HEAD}" font-weight="700" font-size="22" fill="${C.text}">Building now</text>
-` + cards.map((c, i) => {
-    const x = i * (cw + 12);
-    const lines = wrap(c.text, 34);
-    return `<rect x="${x + 0.5}" y="44.5" width="${cw - 1}" height="235" rx="12" fill="${C.panel}" stroke="${c.hot ? C.accent : C.line}"/>
-<text x="${x + 22}" y="78" font-family="${MONO}" font-weight="500" font-size="12" fill="${c.hot ? C.accent : C.mute}">${esc(c.tag)}</text>
-<text x="${x + 22}" y="116" font-family="${HEAD}" font-weight="700" font-size="26" fill="${C.text}">${esc(c.title)}</text>
-<text font-family="${BODY}" font-size="14" fill="${C.soft}">${lines.map((l, j) => `<tspan x="${x + 22}" y="${146 + j * 21}">${esc(l)}</tspan>`).join("")}</text>
-<text x="${x + 22}" y="256" font-family="${BODY}" font-size="13" fill="${C.mute}">${esc(c.foot)}</text>`;
+  let y = 0;
+  const body = rows.map((row) => {
+    const n = row.cards.length, cw = (W - (n - 1) * 12) / n, top = y;
+    y += 44 + row.h + 36;
+    return `<text x="0" y="${top + 24}" font-family="${HEAD}" font-weight="700" font-size="22" fill="${C.text}">${row.title}</text>
+` + row.cards.map((c, i) => {
+      const x = i * (cw + 12), t = top + 44;
+      const lines = wrap(c.text, row.wrapAt);
+      return `<rect x="${x + 0.5}" y="${t + 0.5}" width="${cw - 1}" height="${row.h}" rx="12" fill="${C.panel}" stroke="${c.hot ? C.accent : C.line}"/>
+<text x="${x + 22}" y="${t + 34}" font-family="${MONO}" font-weight="500" font-size="12" fill="${c.hot ? C.accent : C.mute}">${esc(c.tag)}</text>
+<text x="${x + 22}" y="${t + 72}" font-family="${HEAD}" font-weight="700" font-size="26" fill="${C.text}">${esc(c.title)}</text>
+<text font-family="${BODY}" font-size="14" fill="${C.soft}">${lines.map((l, j) => `<tspan x="${x + 22}" y="${t + 102 + j * 21}">${esc(l)}</tspan>`).join("")}</text>
+<text x="${x + 22}" y="${t + row.h - 23}" font-family="${BODY}" font-size="13" fill="${C.mute}">${esc(c.foot)}</text>`;
+    }).join("\n");
   }).join("\n");
-  await svg("now.svg", W, 280, body, "Building now: INU, FoodPilot, AbeCMS");
+  await svg("now.svg", W, y - 36, body, "Building now: INU, FoodPilot, VisualQ. Built before: AbeCMS, Playground");
 }
 
 async function stack(langs, scope) {
