@@ -63,16 +63,31 @@ async function commitsByRepo() {
 }
 
 async function yearByRepo() {
-  // My commits per repository over the last 12 months. With a classic PAT
-  // that has the repo scope, private repositories are listed too; when
-  // GitHub hides them (restricted contributions), the caller falls back.
-  const d = await gql(`{ viewer { contributionsCollection { totalCommitContributions restrictedContributionsCount
-    commitContributionsByRepository(maxRepositories: 100) { repository { nameWithOwner } contributions { totalCount } } } } }`);
-  const cc = d.viewer.contributionsCollection;
-  const counts = new Map(cc.commitContributionsByRepository.map((r) => [r.repository.nameWithOwner, r.contributions.totalCount]));
+  // My commits of the last 12 months, counted repository by repository in the
+  // places I work (GitHub hides private repositories from the contributions
+  // API, even to my own token). Default branches only.
+  const since = new Date(Date.now() - 365 * 864e5).toISOString();
+  const owners = [["user", USER], ["organization", "Foodpilot"], ["organization", "abecms"]];
+  const repos = [];
+  for (const [kind, login] of owners) {
+    const aff = kind === "user" ? ", ownerAffiliations: OWNER" : "";
+    const d = await gql(`{ ${kind}(login: ${JSON.stringify(login)}) { repositories(first: 100${aff}, orderBy: {field: PUSHED_AT, direction: DESC}) { nodes { nameWithOwner pushedAt isFork isArchived } } } }`);
+    for (const r of d[kind].repositories.nodes) if (!r.isFork && r.pushedAt >= since) repos.push(r.nameWithOwner);
+  }
+  const counts = new Map();
+  for (const full of repos) {
+    const res = await fetch(`https://api.github.com/repos/${full}/commits?author=${USER}&since=${since}&per_page=1`, {
+      headers: { authorization: `bearer ${TOKEN}`, accept: "application/vnd.github+json", "user-agent": "profile-build" },
+    });
+    if (!res.ok) continue; // empty repository (409) or no access
+    const body = await res.json();
+    if (!body.length) continue;
+    const last = res.headers.get("link")?.match(/[?&]page=(\d+)>; rel="last"/);
+    counts.set(full, last ? Number(last[1]) : body.length);
+  }
   const seen = [...counts.values()].reduce((a, b) => a + b, 0);
-  console.log(`year by repo: ${seen} commits listed, ${cc.restrictedContributionsCount} restricted`);
-  return { counts, complete: seen >= 0.5 * (seen + cc.restrictedContributionsCount) };
+  console.log(`year by repo: ${seen} commits in ${counts.size} of ${repos.length} recently pushed repositories`);
+  return { counts, complete: seen >= 100 };
 }
 
 async function languages(counts) {
