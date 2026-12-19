@@ -409,7 +409,7 @@ await mkdir(OUT, { recursive: true });
 const { counts, total } = await commitsByRepo();
 const prs = (await search(`/search/issues?q=type:pr+author:${USER}&per_page=1`)).total_count;
 const fp = (await search(`/search/commits?q=author:${USER}+org:Foodpilot&per_page=1`)).total_count;
-const [cal, abecms, rank, me] = await Promise.all([calendar(), gh("/repos/abecms/abecms"), grade(), gh("/user")]);
+const [cal, abecms, rank, me] = await Promise.all([calendar(), gh("/repos/abecms/abecms"), grade(), gql("{viewer{repositories(ownerAffiliations:OWNER){totalCount}}}")]);
 const year12 = await yearByRepo();
 const langs = await languages(year12.complete ? year12.counts : counts);
 const langScope = year12.complete ? "measured on my commits of the last 12 months, public and private" : "measured on my commits, public and private";
@@ -419,7 +419,7 @@ console.log("languages", langs.slice(0, 8).map((l) => `${l.name} ${l.pct.toFixed
 await hero();
 await numbers({ rank, total, contributions: cal.total, prs });
 await now({ abecmsStars: abecms.stargazers_count, abecmsForks: abecms.forks_count, foodpilotCommits: fp });
-await expertise({ abecmsStars: abecms.stargazers_count, repos: me.public_repos + (me.total_private_repos || 0) });
+await expertise({ abecmsStars: abecms.stargazers_count, repos: me.viewer.repositories.totalCount });
 await stack(langs, langScope);
 await year(cal);
 await buttons();
