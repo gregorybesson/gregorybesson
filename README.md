@@ -1,27 +1,27 @@
-<h1 align="center">Hi 👋, I'm Greg Besson</h1>
-<h3 align="center">A passionate CTO and multi-techno developer from France</h3>
-
-- :studio_microphone: punchline.club is on the raise ! A poly-techno project (SwiftUI / Node / React) which rocks
-- :shopping:  I'm currently working on **shopify-app-starter** // https://github.com/gregorybesson/shopify-app-starter
-- :fountain_pen:  I’m currently working on **AbeCMS** // **https://github.com/abecms/abecms**
-- :basket:  I’m currently working on **Playground** // **https://github.com/gregorybesson/playground**
-- 🌱  I’m currently working on  **Stickers**
-- 📫  How to reach me **bessong@gmail.com**
-
-## My GitHub Stats
-
 <p align="center">
-  <img src="./stats-card.svg" alt="GitHub stats card with grade, private contributions included" />
+  <img src="./assets/hero.svg" width="100%" alt="Greg Besson, CTO. I build platforms where AI agents ship real work." />
 </p>
 
 <p align="center">
-  <img src="./metrics.svg" alt="GitHub stats, public and private repositories" />
+  <img src="./assets/numbers.svg" width="100%" alt="GitHub grade, contributions, commits and pull requests, private work included" />
 </p>
-
-<h3 align="left">Languages and Tools:</h3>
 
 <p align="center">
-  <img src="./metrics.languages.svg" alt="Languages measured in my commits" />
+  <img src="./assets/now.svg" width="100%" alt="Building now: INU, FoodPilot, AbeCMS" />
 </p>
 
-<sub>Updated every night from public and private repositories (Foodpilot, AbeCMS…). Only totals are shown.</sub>
+<p align="center">
+  <img src="./assets/stack.svg" width="100%" alt="Languages measured in my commits, public and private" />
+</p>
+
+<p align="center">
+  <img src="./assets/year.svg" width="100%" alt="A year of code: streaks and contribution calendar" />
+</p>
+
+<p align="center">
+  <a href="https://askinu.com"><img src="./assets/cta-inu.svg" height="44" alt="askinu.com" /></a>&nbsp;
+  <a href="mailto:bessong@gmail.com"><img src="./assets/cta-mail.svg" height="44" alt="Email" /></a>&nbsp;
+  <a href="https://x.com/gregorybesson"><img src="./assets/cta-x.svg" height="44" alt="@gregorybesson on X" /></a>
+</p>
+
+<p align="center"><sub>Images rebuilt every night from public and private repositories. Only totals are shown.</sub></p>
