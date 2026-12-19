@@ -200,27 +200,67 @@ const W = 880;
 
 // ---------- cards ----------
 
+// Silverback CTO: a geometric gorilla bust with its agents in orbit.
+const GORILLA_CSS = `.eye{transform-box:fill-box;transform-origin:center;animation:wink 6s infinite}@keyframes wink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.agent{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+.orbit{stroke-dasharray:5 7;animation:flow 4s linear infinite}@keyframes flow{to{stroke-dashoffset:-48}}
+.breath{transform-box:fill-box;transform-origin:50% 100%;animation:breath 5s ease-in-out infinite}@keyframes breath{50%{transform:scale(1.012)}}`;
+
+function gorilla(cx, cy, s, accent) {
+  const fur = "#1a222d", head = "#222c3a", face = "#2f3b4b", dark = "#141b24", hole = "#0b0f15", silver = "#8b949e";
+  // orbit: a tilted ellipse around the crown, back half behind the head, front half over it
+  const orbit = (half) => `<path class="orbit" d="M-150 -46 A150 34 -8 0 ${half} 150 -88" stroke="${accent}" stroke-width="1.4" fill="none" opacity="${half ? 0.9 : 0.35}"/>`;
+  // points on the orbit ellipse (centre 0,-67, rx 150, ry 34, tilted -8deg)
+  const on = (t) => { const a = -8 * Math.PI / 180, x = 150 * Math.cos(t), y = 34 * Math.sin(t);
+    return [+(x * Math.cos(a) - y * Math.sin(a)).toFixed(1), +(-67 + x * Math.sin(a) + y * Math.cos(a)).toFixed(1)]; };
+  const agents = [[2.6, 0], [0.35, 0.8], [-1.0, 1.6], [-2.3, 2.4]]
+    .map(([t, d]) => [...on(t), d]).map(([x, y, d]) => `<circle class="agent" style="animation-delay:${d}s" cx="${x}" cy="${y}" r="4.5" fill="${accent}"/>`);
+  return `<defs><clipPath id="card"><rect x="1" y="1" width="878" height="358" rx="15"/></clipPath>
+<radialGradient id="halo"><stop offset="0" stop-color="${accent}" stop-opacity=".16"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient></defs>
+<g clip-path="url(#card)"><circle cx="${cx}" cy="${cy - 20 * s}" r="${190 * s}" fill="url(#halo)"/><g transform="translate(${cx} ${cy}) scale(${s})">
+${orbit(0)}
+<g class="breath">
+<path d="M-178 190C-172 120-130 84-84 74L84 74C130 84 172 120 178 190Z" fill="${fur}"/>
+<path d="M-150 150C-140 118-118 100-92 92M-126 176C-118 140-96 116-70 104M150 150C140 118 118 100 92 92M126 176C118 140 96 116 70 104" stroke="${silver}" stroke-width="2" stroke-linecap="round" fill="none" opacity=".55"/>
+<path d="M-30 190L0 160L30 190" stroke="${accent}" stroke-width="2" fill="none" opacity=".8"/>
+<circle cx="-106" cy="-14" r="13" fill="${head}"/><circle cx="106" cy="-14" r="13" fill="${head}"/>
+<circle cx="-106" cy="-14" r="6" fill="${dark}"/><circle cx="106" cy="-14" r="6" fill="${dark}"/>
+<path d="M0 -132C32 -132 60 -112 72 -86C96 -72 110 -42 110 -8C110 32 98 64 72 84C50 100 24 108 0 108C-24 108-50 100-72 84C-98 64-110 32-110 -8C-110 -42-96 -72-72 -86C-60 -112-32 -132 0 -132Z" fill="${head}"/>
+<path d="M-16 -126L0 -110L16 -126M-34 -118L-20 -100M34 -118L20 -100" stroke="${silver}" stroke-width="2" stroke-linecap="round" fill="none" opacity=".35"/>
+<path d="M0 -80C24 -80 46 -72 58 -58C72 -42 74 -22 64 -6C80 10 86 34 76 56C62 80 32 92 0 92C-32 92-62 80-76 56C-86 34-80 10-64 -6C-74 -22-72 -42-58 -58C-46 -72-24 -80 0 -80Z" fill="${face}"/>
+<path d="M-68 -44C-44 -64-16 -58 0 -46C16 -58 44 -64 68 -44C60 -32 44 -34 32 -34C20 -34 8 -30 0 -26C-8 -30-20 -34-32 -34C-44 -34-60 -32-68 -44Z" fill="${dark}"/>
+<g class="eye"><ellipse cx="-30" cy="-20" rx="10" ry="6" fill="${hole}"/><circle cx="-30" cy="-20" r="3.6" fill="${accent}"/></g>
+<g class="eye"><ellipse cx="30" cy="-20" rx="10" ry="6" fill="${hole}"/><circle cx="30" cy="-20" r="3.6" fill="${accent}"/></g>
+<path d="M-8 -24C-12 -10-14 0-18 8M8 -24C12 -10 14 0 18 8" stroke="${dark}" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".7"/>
+<path d="M-30 18C-30 2-14 -4 0 -1C14 -4 30 2 30 18C30 30 16 34 0 32C-16 34-30 30-30 18Z" fill="${dark}"/>
+<ellipse cx="-12" cy="19" rx="8" ry="5.5" transform="rotate(-18 -12 19)" fill="${hole}"/>
+<ellipse cx="12" cy="19" rx="8" ry="5.5" transform="rotate(18 12 19)" fill="${hole}"/>
+<path d="M-40 56C-20 64 20 64 40 56" stroke="${hole}" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<path d="M-22 74C-8 78 8 78 22 74" stroke="${dark}" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".8"/>
+</g>
+${orbit(1)}
+${agents.join("")}
+</g></g>`;
+}
+
 async function hero() {
-  const nodes = [[550, 180], [660, 120], [770, 60], [770, 240]];
   const grid = [];
   for (let y = 60; y < 360; y += 60) grid.push(`M0 ${y}H${W}`);
   for (let x = 110; x < W; x += 110) grid.push(`M${x} 0V360`);
   const body = `
 <rect x="0.5" y="0.5" width="${W - 1}" height="359" rx="16" fill="${C.hero}" stroke="${C.line}"/>
 <path d="${grid.join("")}" stroke="${C.grid}" stroke-width="1" opacity=".7"/>
-<path class="link" d="M550 180L660 120L770 60M660 120L770 240" stroke="${C.accent}" stroke-width="1.5" fill="none"/>
-${nodes.map(([x, y], i) => `<circle class="node" style="animation-delay:${i * 0.6}s" cx="${x}" cy="${y}" r="4" fill="${C.accent}"/>`).join("")}
 <text x="48" y="78" font-family="${MONO}" font-size="14" fill="${C.mute}">~/${USER} <tspan fill="${C.accent}">$</tspan> whoami<tspan class="caret" fill="${C.accent}">▌</tspan></text>
 <text x="44" y="168" font-family="${HEAD}" font-weight="700" font-size="76" letter-spacing="-2" fill="${C.text}">Greg Besson</text>
 <text font-family="${HEAD}" font-weight="500" font-size="28" fill="${C.soft}">
   <tspan x="48" y="222">CTO. I build platforms where</tspan>
   <tspan x="48" y="258"><tspan fill="${C.accent}">AI agents ship real work.</tspan></tspan>
 </text>
-${chips([["Paris", 48], ["14 years on GitHub", 0], ["INU · FoodPilot · AbeCMS", 0]], 300)}`;
+${chips([["Paris", 48], ["14 years on GitHub", 0], ["INU · FoodPilot · AbeCMS", 0]], 300)}
+${gorilla(718, 196, 0.86, C.accent)}`;
   await svg("hero.svg", W, 360, body, "Greg Besson, CTO. I build platforms where AI agents ship real work.",
     `.caret{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
-.node{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
-.link{stroke-dasharray:6 6;animation:flow 3s linear infinite}@keyframes flow{to{stroke-dashoffset:-24}}`);
+${GORILLA_CSS}`);
 }
 
 function chips(items, y) {
