@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">Greg Besson's GitHub Stats, Rank: A-</title>
-        <desc id="descId">Total Stars Earned: 45, Total Commits  : 9145, Total PRs: 3788, Total Issues: 153, Contributed to (last year): 33</desc>
+        <desc id="descId">Total Stars Earned: 45, Total Commits  : 9145, Total PRs: 3795, Total Issues: 153, Contributed to (last year): 33</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
